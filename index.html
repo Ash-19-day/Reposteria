@@ -1,0 +1,3612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ========================================================================
+       DULCE HOGAR REPOSTERÍA · Sitio web de una sola página
+       Tecnologías: HTML5, CSS3 y JavaScript puro (sin frameworks ni backend).
+       Cómo probarlo: abre la carpeta en Visual Studio Code, haz clic derecho
+       sobre index.html y elige "Open with Live Server".
+       ======================================================================== -->
+
+  <!-- SEO -->
+  <title>Dulce Hogar Repostería | Bizcochos y postres artesanales</title>
+  <meta name="description" content="Repostería artesanal en Licey al Medio, Santiago: bizcochos de vainilla, chocolate y piña, galletas de avena, flan de caramelo y tres leches. Haz tu pedido.">
+  <meta name="theme-color" content="#FBF4E9">
+
+  <!-- Vista previa al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_DO">
+  <meta property="og:site_name" content="Dulce Hogar Repostería">
+  <meta property="og:title" content="Dulce Hogar Repostería | Bizcochos y postres artesanales">
+  <meta property="og:description" content="Repostería artesanal en Licey al Medio, Santiago: bizcochos de vainilla, chocolate y piña, galletas de avena, flan de caramelo y tres leches. Haz tu pedido.">
+
+  <!-- Icono de la pestaña (el logo, incrustado como SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23F6CBD1'/%3E%3Cpath d='M10 24 24 11l14 13' fill='none' stroke='%234A2C20' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14.5 24h19l-2.2 12.5a2 2 0 0 1-2 1.5H18.7a2 2 0 0 1-2-1.5z' fill='%234A2C20'/%3E%3Cpath transform='translate(17.5 23.5) scale(.54)' d='M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z' fill='%23F6CBD1'/%3E%3C/svg%3E">
+
+  <!-- Tipografías: Fraunces (títulos), DM Sans (textos) y Caveat (nota manuscrita) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
+
+  <!-- Datos estructurados del negocio (solo con la información oficial) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Dulce Hogar Repostería",
+    "description": "Repostería artesanal: bizcochos de vainilla, chocolate y piña, galletas de avena, flan de caramelo y tres leches.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Principal #12, Las Palomas",
+      "addressLocality": "Licey al Medio",
+      "addressRegion": "Santiago",
+      "addressCountry": "DO"
+    },
+    "openingHours": "Mo-Sa 08:00-18:00"
+  }
+  </script>
+
+  <!-- Marca que JavaScript está disponible (activa animaciones y menú móvil) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* ==========================================================================
+       DULCE HOGAR REPOSTERÍA · Hoja de estilos (CSS3 puro)
+       --------------------------------------------------------------------------
+       ÍNDICE
+       01. Variables de diseño
+       02. Estilos base
+       03. Utilidades y elementos compartidos
+       04. Botones
+       05. Encabezado y navegación
+       06. Inicio (hero)
+       07. Productos
+       08. Pedidos
+       09. Contacto
+       10. Pie de página
+       11. Animaciones
+       12. Diseño adaptable (responsive)
+       13. Preferencias de accesibilidad
+       ========================================================================== */
+
+
+    /* ==========================================================================
+       01. VARIABLES DE DISEÑO
+       ========================================================================== */
+    :root {
+      /* Paleta: crema y beige (principales), rosa pastel (secundario),
+         marrón chocolate (textos y detalles) y blanco (tarjetas). */
+      --crema: #FBF4E9;
+      --crema-clara: #FFFAF3;
+      --beige: #F3E6D3;
+      --beige-oscuro: #E4D0B4;
+      --rosa: #F6CBD1;
+      --rosa-claro: #FCE9EB;
+      --rosa-fuerte: #E59AA9;
+      --rosa-profundo: #A2435A;
+      --chocolate: #4A2C20;
+      --chocolate-oscuro: #38201A;
+      --cacao: #6E4F40;
+      --cacao-claro: #80604F;
+      --blanco: #FFFFFF;
+
+      /* Colores de estado: confirmación, WhatsApp y errores */
+      --verde: #1A7F4B;
+      --verde-oscuro: #15693E;
+      --verde-claro: #E7F3EB;
+      --error: #B3364A;
+      --error-claro: #FCECEE;
+
+      /* Tipografías */
+      --fuente-titulos: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+      --fuente-texto: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --fuente-manuscrita: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+
+      /* Medidas generales */
+      --ancho-maximo: 1180px;
+      --margen-lateral: clamp(1.25rem, 5vw, 2.5rem);
+      --espacio-seccion: clamp(4.5rem, 10vw, 8rem);
+      --alto-encabezado: 78px;
+
+      /* Bordes redondeados */
+      --radio-s: 14px;
+      --radio-m: 20px;
+      --radio-l: 28px;
+      --radio-pildora: 999px;
+      /* Arco (parte superior semicircular) para la foto principal de 4:5 */
+      --arco: 50% 50% 28px 28px / 40% 40% 28px 28px;
+
+      /* Sombras suaves con tinte chocolate */
+      --sombra-suave: 0 1px 2px rgba(74, 44, 32, 0.04), 0 10px 26px -12px rgba(74, 44, 32, 0.14);
+      --sombra-media: 0 2px 6px rgba(74, 44, 32, 0.05), 0 22px 44px -20px rgba(74, 44, 32, 0.24);
+      --sombra-fuerte: 0 4px 10px rgba(74, 44, 32, 0.06), 0 34px 64px -26px rgba(74, 44, 32, 0.38);
+
+      /* Transición estándar */
+      --transicion: 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+
+
+    /* ==========================================================================
+       02. ESTILOS BASE
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      /* Evita que el encabezado fijo tape el inicio de cada sección */
+      scroll-padding-top: var(--alto-encabezado);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--fuente-texto);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--cacao);
+      background-color: var(--crema);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd, figure, address {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--fuente-titulos);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--chocolate);
+      font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    address {
+      font-style: normal;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--rosa);
+      color: var(--chocolate-oscuro);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--rosa-fuerte);
+      outline-offset: 3px;
+    }
+
+    /* El atributo hidden siempre oculta, aunque el elemento tenga display propio */
+    [hidden] {
+      display: none !important;
+    }
+
+
+    /* ==========================================================================
+       03. UTILIDADES Y ELEMENTOS COMPARTIDOS
+       ========================================================================== */
+    .contenedor {
+      width: min(100% - 2 * var(--margen-lateral), var(--ancho-maximo));
+      margin-inline: auto;
+    }
+
+    /* Texto visible solo para lectores de pantalla */
+    .solo-lectores {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Enlace para saltar directo al contenido con el teclado */
+    .saltar {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 200;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radio-pildora);
+      background: var(--chocolate);
+      color: var(--crema-clara);
+      font-weight: 600;
+      transition: top 0.2s ease;
+    }
+
+    .saltar:focus {
+      top: 1rem;
+    }
+
+    /* Contenedor oculto con los iconos SVG reutilizables */
+    .sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .icono {
+      flex: none;
+      width: 1.25em;
+      height: 1.25em;
+    }
+
+    /* Cabecera común de las secciones */
+    .seccion__cabecera {
+      max-width: 40rem;
+      margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+      text-align: center;
+    }
+
+    .antetitulo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rosa-profundo);
+    }
+
+    .antetitulo::before,
+    .antetitulo--doble::after {
+      content: '';
+      width: 26px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: 0.65;
+    }
+
+    .seccion__titulo {
+      margin-top: 0.9rem;
+      font-size: clamp(2.1rem, 1.45rem + 2.7vw, 3.3rem);
+      text-wrap: balance;
+    }
+
+    .seccion__titulo em,
+    .hero__titulo em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rosa-profundo);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    }
+
+    .seccion__texto {
+      margin-top: 1rem;
+      font-size: 1.08rem;
+      text-wrap: pretty;
+    }
+
+    /* Aparición suave al hacer scroll (solo si hay JavaScript) */
+    .js .revelar {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--retraso, 0ms),
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--retraso, 0ms);
+    }
+
+    .js .revelar.es-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Imagen que no pudo cargarse: se oculta y queda visible el emoji de respaldo */
+    img.es-rota {
+      display: none;
+    }
+
+
+    /* ==========================================================================
+       04. BOTONES
+       ========================================================================== */
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 54px;
+      padding: 0.9rem 1.7rem;
+      border: 1.5px solid transparent;
+      border-radius: var(--radio-pildora);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      transition:
+        transform var(--transicion),
+        box-shadow var(--transicion),
+        background-color var(--transicion),
+        border-color var(--transicion),
+        color var(--transicion);
+    }
+
+    .boton .icono {
+      transition: transform var(--transicion);
+    }
+
+    .boton:hover {
+      transform: translateY(-2px);
+    }
+
+    .boton:hover .boton__flecha {
+      transform: translateX(4px);
+    }
+
+    .boton:active {
+      transform: translateY(0);
+    }
+
+    .boton--primario {
+      background: var(--chocolate);
+      color: var(--crema-clara);
+      box-shadow: 0 12px 24px -12px rgba(74, 44, 32, 0.6);
+    }
+
+    .boton--primario:hover {
+      background: var(--chocolate-oscuro);
+      box-shadow: 0 18px 30px -14px rgba(74, 44, 32, 0.65);
+    }
+
+    .boton--secundario {
+      background: rgba(255, 255, 255, 0.55);
+      border-color: rgba(74, 44, 32, 0.28);
+      color: var(--chocolate);
+    }
+
+    .boton--secundario:hover {
+      background: var(--rosa);
+      border-color: var(--rosa);
+    }
+
+    .boton--whatsapp {
+      background: var(--verde);
+      color: var(--blanco);
+      box-shadow: 0 12px 24px -12px rgba(26, 127, 75, 0.65);
+    }
+
+    .boton--whatsapp:hover {
+      background: var(--verde-oscuro);
+    }
+
+    .boton--pequeno {
+      min-height: 44px;
+      padding: 0.6rem 1.35rem;
+      font-size: 0.95rem;
+    }
+
+
+    /* ==========================================================================
+       05. ENCABEZADO Y NAVEGACIÓN
+       ========================================================================== */
+    .encabezado {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 244, 233, 0.92);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: box-shadow var(--transicion), border-color var(--transicion);
+    }
+
+    /* Estado que se activa con JavaScript al desplazarse */
+    .encabezado--elevado {
+      border-bottom-color: rgba(74, 44, 32, 0.08);
+      box-shadow: 0 10px 30px -20px rgba(74, 44, 32, 0.4);
+    }
+
+    .encabezado__interior {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      min-height: var(--alto-encabezado);
+    }
+
+    /* Logo */
+    .marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .marca__icono {
+      flex: none;
+      width: 46px;
+      height: 46px;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.3);
+    }
+
+    .marca:hover .marca__icono {
+      transform: rotate(-8deg) scale(1.06);
+    }
+
+    .marca__texto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .marca__nombre {
+      font-family: var(--fuente-titulos);
+      font-size: 1.42rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--chocolate);
+      font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    }
+
+    .marca__lema {
+      margin-top: 0.32rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--rosa-profundo);
+    }
+
+    /* Menú principal */
+    .navegacion__lista {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .navegacion__enlace {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radio-pildora);
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--cacao);
+      transition: color var(--transicion), background-color var(--transicion);
+    }
+
+    .navegacion__enlace:hover {
+      background: rgba(246, 203, 209, 0.45);
+      color: var(--chocolate);
+    }
+
+    /* Enlace de la sección que se está viendo */
+    .navegacion__enlace.es-activo {
+      background: var(--rosa);
+      color: var(--chocolate);
+    }
+
+    /* Botón hamburguesa (solo visible en pantallas pequeñas) */
+    .boton-menu {
+      position: relative;
+      display: none;
+      flex: none;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--rosa-claro);
+      cursor: pointer;
+      transition: background-color var(--transicion);
+    }
+
+    .boton-menu:hover {
+      background: var(--rosa);
+    }
+
+    .boton-menu__linea {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--chocolate);
+      transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
+    }
+
+    .boton-menu__linea:nth-child(1) { top: 17px; }
+    .boton-menu__linea:nth-child(2) { top: 23px; }
+    .boton-menu__linea:nth-child(3) { top: 29px; }
+
+    /* Las tres líneas se convierten en una X cuando el menú está abierto */
+    .boton-menu[aria-expanded="true"] .boton-menu__linea:nth-child(1) {
+      top: 23px;
+      transform: rotate(45deg);
+    }
+
+    .boton-menu[aria-expanded="true"] .boton-menu__linea:nth-child(2) {
+      opacity: 0;
+    }
+
+    .boton-menu[aria-expanded="true"] .boton-menu__linea:nth-child(3) {
+      top: 23px;
+      transform: rotate(-45deg);
+    }
+
+
+    /* ==========================================================================
+       06. INICIO (HERO)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4.5rem, 8vw, 6.5rem);
+    }
+
+    /* Halo rosado decorativo detrás de la fotografía */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -180px;
+      right: -220px;
+      width: 820px;
+      height: 820px;
+      background: radial-gradient(closest-side, rgba(246, 203, 209, 0.6), rgba(246, 203, 209, 0));
+      pointer-events: none;
+    }
+
+    .hero__rejilla {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    /* --- Columna de texto --- */
+    .hero__texto > * {
+      animation: subir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero__texto > :nth-child(2) { animation-delay: 0.1s; }
+    .hero__texto > :nth-child(3) { animation-delay: 0.2s; }
+    .hero__texto > :nth-child(4) { animation-delay: 0.3s; }
+    .hero__texto > :nth-child(5) { animation-delay: 0.4s; }
+
+    .hero__insignia {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1rem 0.45rem 0.8rem;
+      border: 1px solid rgba(228, 208, 180, 0.7);
+      border-radius: var(--radio-pildora);
+      background: var(--blanco);
+      box-shadow: var(--sombra-suave);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--chocolate);
+    }
+
+    .hero__insignia-punto {
+      flex: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--rosa-fuerte);
+      box-shadow: 0 0 0 4px rgba(229, 154, 169, 0.3);
+    }
+
+    .hero__titulo {
+      margin-top: 1.5rem;
+      font-size: clamp(2.5rem, 1.35rem + 4vw, 4.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    /* Subrayado "dibujado a mano" bajo las palabras destacadas */
+    .hero__titulo em {
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .hero__titulo em::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.14em;
+      height: 0.2em;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9.5C45 3 92 2.5 132 5.5s66 3.5 105-1.5' fill='none' stroke='%23E59AA9' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+
+    .hero__descripcion {
+      max-width: 34rem;
+      margin-top: 1.6rem;
+      font-size: clamp(1.06rem, 1rem + 0.35vw, 1.2rem);
+      text-wrap: pretty;
+    }
+
+    .hero__acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2.25rem;
+    }
+
+    .hero__detalles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.75rem;
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1.5px dashed rgba(74, 44, 32, 0.18);
+    }
+
+    .hero__detalle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--chocolate);
+    }
+
+    .hero__detalle .icono {
+      width: 22px;
+      height: 22px;
+      color: var(--rosa-profundo);
+    }
+
+    /* --- Columna visual: foto en arco y decoraciones --- */
+    .hero__visual {
+      position: relative;
+      justify-self: center;
+      width: min(100%, 470px);
+      animation: subir 1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    /* Arco rosado desplazado detrás de la foto */
+    .hero__visual::before {
+      content: '';
+      position: absolute;
+      inset: 20px -20px -20px 20px;
+      border-radius: var(--arco);
+      background: var(--rosa);
+    }
+
+    .hero__marco {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--arco);
+      background: linear-gradient(160deg, var(--rosa-claro), var(--beige));
+      box-shadow: var(--sombra-fuerte);
+    }
+
+    .hero__emoji {
+      font-size: 6rem;
+    }
+
+    .hero__imagen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Chispas de colores alrededor de la foto */
+    .hero__chispas {
+      position: absolute;
+      z-index: 2;
+      top: -50px;
+      left: -50px;
+      width: calc(100% + 100px);
+      height: calc(100% + 100px);
+      max-width: none;
+      pointer-events: none;
+      animation: flotar 9s ease-in-out infinite;
+    }
+
+    /* Sello giratorio "Hecho en casa" */
+    .hero__sello {
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      left: -36px;
+      width: 124px;
+      height: 124px;
+      filter: drop-shadow(0 12px 16px rgba(74, 44, 32, 0.28));
+    }
+
+    .hero__sello-texto {
+      width: 100%;
+      height: 100%;
+      animation: girar 28s linear infinite;
+    }
+
+    .hero__sello-texto text {
+      font-family: var(--fuente-texto);
+    }
+
+    .hero__sello-centro {
+      position: absolute;
+      inset: 0;
+      width: 30px;
+      height: 30px;
+      margin: auto;
+      color: var(--chocolate);
+    }
+
+    /* Nota manuscrita con flecha */
+    .hero__nota {
+      position: absolute;
+      z-index: 3;
+      top: -16px;
+      right: -30px;
+      font-family: var(--fuente-manuscrita);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 0.95;
+      text-align: center;
+      color: var(--rosa-profundo);
+      transform: rotate(7deg);
+    }
+
+    .hero__nota svg {
+      width: 50px;
+      margin: 0.35rem 0 0 -0.2rem;
+    }
+
+    /* Ficha flotante con un producto */
+    .hero__ficha {
+      position: absolute;
+      z-index: 3;
+      left: -46px;
+      bottom: 52px;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 1.2rem 0.7rem 0.7rem;
+      border-radius: 20px;
+      background: var(--blanco);
+      box-shadow: var(--sombra-media);
+      animation: flotar 6s ease-in-out infinite;
+    }
+
+    .hero__ficha-emoji {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--rosa-claro);
+      font-size: 1.5rem;
+    }
+
+    .hero__ficha-nombre {
+      display: block;
+      font-family: var(--fuente-titulos);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--chocolate);
+    }
+
+    .hero__ficha-precio {
+      display: block;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      color: var(--cacao-claro);
+    }
+
+
+    /* ==========================================================================
+       07. PRODUCTOS
+       ========================================================================== */
+    .productos {
+      position: relative;
+      padding-bottom: var(--espacio-seccion);
+      background: var(--crema-clara);
+    }
+
+    /* --- Cinta rosada con texto en movimiento (como el toldo de una repostería) --- */
+    .cinta {
+      overflow: hidden;
+      padding-block: 1rem 0.35rem;
+      background: var(--rosa);
+    }
+
+    .cinta__pista {
+      display: flex;
+      width: max-content;
+    }
+
+    .js .cinta__pista {
+      animation: desfilar 48s linear infinite;
+    }
+
+    .cinta__grupo {
+      display: flex;
+      flex: none;
+      align-items: center;
+    }
+
+    .cinta__texto {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--fuente-titulos);
+      font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+      font-style: italic;
+      white-space: nowrap;
+      color: var(--chocolate);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    }
+
+    .cinta__texto::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      margin-inline: 1.75rem;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23A2435A' d='M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    /* --- Glaseado rosado que "gotea" desde la cinta --- */
+    .goteo {
+      height: 68px;
+      margin-top: -1px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='68' viewBox='0 0 480 68'%3E%3Cpath fill='%23F6CBD1' d='M0 0V18h30c6 0 8 4 8 10v14a12 12 0 0 0 24 0v-14c0-6 2-10 8-10h50c6 0 8 4 8 10v4a8 8 0 0 0 16 0v-4c0-6 2-10 8-10h70c6 0 8 4 8 10v22a14 14 0 0 0 28 0v-22c0-6 2-10 8-10h40c6 0 8 4 8 10v8a10 10 0 0 0 20 0v-8c0-6 2-10 8-10h60c6 0 8 4 8 10v2a12 12 0 0 0 24 0v-2c0-6 2-10 8-10h38V0z'/%3E%3C/svg%3E") repeat-x left top / 480px 68px;
+    }
+
+    .productos__contenido {
+      padding-top: clamp(1.75rem, 4vw, 3.5rem);
+    }
+
+    /* --- Cuadrícula de productos --- */
+    .productos__rejilla {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2.4vw, 2rem);
+    }
+
+    .productos__rejilla > li {
+      display: flex;
+    }
+
+    /* --- Tarjeta de producto --- */
+    .producto {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      padding: 0.75rem;
+      border: 1px solid rgba(228, 208, 180, 0.55);
+      border-radius: var(--radio-l);
+      background: var(--blanco);
+      box-shadow: var(--sombra-suave);
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
+    }
+
+    .producto:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--sombra-fuerte);
+    }
+
+    .producto__media {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 8 / 5;
+      overflow: hidden;
+      border-radius: var(--radio-m);
+      background: linear-gradient(140deg, var(--rosa-claro), var(--beige));
+    }
+
+    /* Emoji de respaldo: se ve mientras carga la foto o si no llega a cargar */
+    .producto__emoji {
+      font-size: clamp(3.5rem, 8vw, 4.5rem);
+      filter: drop-shadow(0 8px 10px rgba(74, 44, 32, 0.18));
+    }
+
+    .producto__imagen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .producto:hover .producto__imagen {
+      transform: scale(1.07);
+    }
+
+    .producto__etiqueta {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 2;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radio-pildora);
+      background: rgba(255, 250, 243, 0.94);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--chocolate);
+    }
+
+    .producto__cuerpo {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.25rem 0.85rem 0.7rem;
+    }
+
+    .producto__nombre {
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+
+    .producto__descripcion {
+      margin-top: 0.5rem;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--cacao-claro);
+    }
+
+    .producto__pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: 1.25rem;
+    }
+
+    .producto__precio {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 0.4rem;
+      line-height: 1.15;
+    }
+
+    .precio__monto {
+      font-family: var(--fuente-titulos);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--chocolate);
+      font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    }
+
+    .precio__unidad {
+      font-size: 0.88rem;
+      color: var(--cacao-claro);
+    }
+
+    .producto__pedir {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex: none;
+      min-height: 44px;
+      padding: 0.55rem 1rem 0.55rem 1.15rem;
+      border-radius: var(--radio-pildora);
+      background: var(--rosa-claro);
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--chocolate);
+      transition: background-color var(--transicion), color var(--transicion);
+    }
+
+    .producto__pedir .icono {
+      width: 16px;
+      height: 16px;
+      transition: transform var(--transicion);
+    }
+
+    .producto:hover .producto__pedir,
+    .producto__pedir:hover,
+    .producto__pedir:focus-visible {
+      background: var(--chocolate);
+      color: var(--crema-clara);
+    }
+
+    .producto__pedir:hover .icono {
+      transform: translateX(3px);
+    }
+
+
+    /* ==========================================================================
+       08. PEDIDOS
+       ========================================================================== */
+    .pedidos {
+      padding-block: var(--espacio-seccion);
+      background: var(--beige);
+    }
+
+    /* Escritorio: texto y resumen a la izquierda, formulario a la derecha */
+    .pedidos__rejilla {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "cabecera formulario"
+        "lateral  formulario";
+      align-items: start;
+      column-gap: clamp(2rem, 5vw, 4.5rem);
+      row-gap: 2.5rem;
+    }
+
+    .pedidos__cabecera {
+      grid-area: cabecera;
+    }
+
+    .pedidos__formulario {
+      grid-area: formulario;
+      min-width: 0;
+    }
+
+    /* El resumen acompaña al usuario mientras llena el formulario */
+    .pedidos__lateral {
+      grid-area: lateral;
+      position: sticky;
+      top: calc(var(--alto-encabezado) + 1.5rem);
+    }
+
+    /* --- Recibo: resumen del pedido en tiempo real --- */
+    .recibo {
+      position: relative;
+      max-width: 380px;
+      padding: 1.5rem 1.5rem 1.2rem;
+      border-radius: 14px 14px 0 0;
+      background: var(--blanco);
+      filter: drop-shadow(0 16px 22px rgba(74, 44, 32, 0.16));
+      transform: rotate(-1.6deg);
+      transition: transform var(--transicion);
+    }
+
+    .recibo:hover {
+      transform: rotate(0deg);
+    }
+
+    /* Borde inferior festoneado, como el de un ticket de papel */
+    .recibo::after {
+      content: '';
+      position: absolute;
+      top: calc(100% - 1px);
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: radial-gradient(circle at 50% 0, var(--blanco) 66%, transparent 69%) center top / 20px 10px repeat-x;
+    }
+
+    /* Pequeña animación cuando se elige un producto desde las tarjetas */
+    .recibo--destacado {
+      animation: destacar 0.9s ease;
+    }
+
+    .recibo__marca {
+      font-family: var(--fuente-titulos);
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--chocolate);
+    }
+
+    .recibo__subtitulo {
+      margin-top: 0.2rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--cacao-claro);
+    }
+
+    .recibo__producto {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 1.1rem;
+      padding-block: 1.1rem;
+      border-block: 1.5px dashed var(--beige-oscuro);
+    }
+
+    .recibo__emoji {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--rosa-claro);
+      font-size: 1.7rem;
+    }
+
+    .recibo__nombre {
+      display: block;
+      font-family: var(--fuente-titulos);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--chocolate);
+    }
+
+    .recibo__precio {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.92rem;
+      line-height: 1.3;
+      color: var(--cacao-claro);
+    }
+
+    .recibo--con-producto .recibo__precio {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--rosa-profundo);
+    }
+
+    .recibo__datos {
+      margin-top: 0.9rem;
+      font-size: 0.95rem;
+    }
+
+    .recibo__datos div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .recibo__datos dt {
+      color: var(--cacao-claro);
+    }
+
+    .recibo__datos dd {
+      font-weight: 600;
+      text-align: right;
+      color: var(--chocolate);
+    }
+
+    .recibo__pie {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1.5px dashed var(--beige-oscuro);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--cacao-claro);
+    }
+
+    /* --- Aviso de demostración --- */
+    .aviso-demo {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      max-width: 380px;
+      margin-top: 2.4rem;
+      padding: 1rem 1.15rem;
+      border: 1.5px dashed rgba(74, 44, 32, 0.25);
+      border-radius: var(--radio-m);
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .aviso-demo .icono {
+      width: 22px;
+      height: 22px;
+      margin-top: 0.1rem;
+      color: var(--rosa-profundo);
+    }
+
+    .aviso-demo strong {
+      color: var(--chocolate);
+    }
+
+    /* --- Tarjeta del formulario --- */
+    .formulario-tarjeta {
+      padding: clamp(1.4rem, 3.5vw, 2.75rem);
+      border-radius: var(--radio-l);
+      background: var(--blanco);
+      box-shadow: var(--sombra-media);
+    }
+
+    .formulario__cabecera {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1.5px dashed var(--beige-oscuro);
+    }
+
+    .formulario__titulo {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .formulario__nota {
+      font-size: 0.88rem;
+      color: var(--cacao-claro);
+    }
+
+    .formulario__rejilla {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem 1.25rem;
+    }
+
+    .campo {
+      min-width: 0;
+    }
+
+    .campo--completo {
+      grid-column: 1 / -1;
+    }
+
+    .campo__etiqueta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--chocolate);
+    }
+
+    .campo__requerido {
+      font-weight: 700;
+      color: var(--rosa-profundo);
+    }
+
+    .campo__opcional {
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--cacao-claro);
+    }
+
+    .campo__entrada {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 54px;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--beige-oscuro);
+      border-radius: var(--radio-s);
+      background-color: var(--crema-clara);
+      font-size: 1rem;
+      line-height: 1.3;
+      color: var(--chocolate);
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .campo__entrada::placeholder {
+      color: #87705F;
+      opacity: 1;
+    }
+
+    .campo__entrada:hover {
+      border-color: #D2B994;
+    }
+
+    .campo__entrada:focus {
+      outline: none;
+      border-color: var(--rosa-fuerte);
+      background-color: var(--blanco);
+      box-shadow: 0 0 0 4px rgba(246, 203, 209, 0.65);
+    }
+
+    textarea.campo__entrada {
+      min-height: 124px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* Lista desplegable con flecha propia */
+    select.campo__entrada {
+      padding-right: 2.9rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A2C20' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Mientras no se elige producto, el texto se ve como un marcador */
+    select.campo__entrada:invalid {
+      color: #87705F;
+    }
+
+    select.campo__entrada option {
+      color: var(--chocolate);
+    }
+
+    .campo__entrada::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.7;
+    }
+
+    /* Estado: dato correcto */
+    .campo--valido .campo__entrada {
+      border-color: #8FBF9F;
+    }
+
+    /* Estado: dato con error */
+    .campo--error .campo__entrada {
+      border-color: var(--error);
+      background-color: var(--error-claro);
+    }
+
+    .campo--error .campo__entrada:focus {
+      box-shadow: 0 0 0 4px rgba(179, 54, 74, 0.18);
+    }
+
+    /* Mensaje de error debajo de cada campo */
+    .campo__error {
+      display: none;
+      align-items: flex-start;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--error);
+    }
+
+    .campo--error .campo__error {
+      display: flex;
+      animation: aparecer-error 0.25s ease;
+    }
+
+    .campo__error::before {
+      content: '';
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin-top: 0.12rem;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B3364A' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5V13M12 16.5h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .campo__ayuda {
+      margin-top: 0.45rem;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: var(--cacao-claro);
+    }
+
+    /* Aviso general cuando faltan datos */
+    .formulario__aviso {
+      margin-top: 1.4rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radio-s);
+      background: var(--error-claro);
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--error);
+    }
+
+    .formulario__acciones {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem 1.4rem;
+      margin-top: 1.75rem;
+    }
+
+    .formulario__legal {
+      flex: 1 1 14rem;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--cacao-claro);
+    }
+
+    /* --- Confirmación del pedido (demostración) --- */
+    .confirmacion {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+      padding: clamp(1.2rem, 3vw, 1.75rem);
+      border: 1px solid #CDE3D4;
+      border-radius: var(--radio-m);
+      background: linear-gradient(135deg, var(--verde-claro), #FFF6F1 75%);
+      scroll-margin-top: 1.25rem;
+      animation: confirmar 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+    }
+
+    .confirmacion:focus {
+      outline: none;
+    }
+
+    .confirmacion__icono {
+      width: 56px;
+      height: 56px;
+      color: var(--verde);
+    }
+
+    /* El círculo y la marca de verificación se "dibujan" al aparecer */
+    .confirmacion__circulo {
+      stroke-dasharray: 164;
+      stroke-dashoffset: 164;
+      animation: trazar 0.7s 0.15s ease-out forwards;
+    }
+
+    .confirmacion__marca {
+      stroke-dasharray: 34;
+      stroke-dashoffset: 34;
+      animation: trazar 0.4s 0.7s ease-out forwards;
+    }
+
+    .confirmacion__sello {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      border: 1.5px dashed var(--verde);
+      border-radius: var(--radio-pildora);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--verde-oscuro);
+    }
+
+    .confirmacion__titulo {
+      margin-top: 0.7rem;
+      font-size: clamp(1.4rem, 1.2rem + 0.9vw, 1.75rem);
+      font-weight: 600;
+    }
+
+    .confirmacion__texto {
+      margin-top: 0.45rem;
+      color: var(--cacao);
+    }
+
+    .confirmacion__resumen {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radio-s);
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .confirmacion__resumen div {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .confirmacion__resumen dt {
+      color: var(--cacao-claro);
+    }
+
+    .confirmacion__resumen dd {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      color: var(--chocolate);
+    }
+
+    .confirmacion__nota {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .confirmacion__nota strong {
+      color: var(--chocolate);
+    }
+
+    .confirmacion .boton {
+      margin-top: 1.1rem;
+    }
+
+
+    /* ==========================================================================
+       09. CONTACTO
+       ========================================================================== */
+    .contacto {
+      padding-block: var(--espacio-seccion) calc(var(--espacio-seccion) + 1rem);
+    }
+
+    .contacto__rejilla {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: clamp(1.5rem, 3.5vw, 2.5rem);
+    }
+
+    /* --- Tarjeta con los datos del negocio --- */
+    .contacto__tarjeta {
+      padding: clamp(1.5rem, 3.5vw, 2.6rem);
+      border-radius: var(--radio-l);
+      background: var(--blanco);
+      box-shadow: var(--sombra-media);
+    }
+
+    .contacto__nombre {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1.5px dashed var(--beige-oscuro);
+      font-family: var(--fuente-titulos);
+      font-size: clamp(1.4rem, 1.2rem + 0.9vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--chocolate);
+      font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    }
+
+    .contacto__logo {
+      flex: none;
+      width: 52px;
+      height: 52px;
+    }
+
+    .contacto__lista {
+      display: grid;
+      gap: 1.6rem;
+      margin-top: 1.6rem;
+    }
+
+    .contacto__item {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      align-items: start;
+      gap: 1rem;
+    }
+
+    .contacto__icono {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--rosa-claro);
+      color: var(--rosa-profundo);
+    }
+
+    .contacto__icono .icono {
+      width: 24px;
+      height: 24px;
+    }
+
+    .contacto__icono--whatsapp {
+      background: var(--verde-claro);
+      color: var(--verde);
+    }
+
+    .contacto__etiqueta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cacao-claro);
+    }
+
+    .contacto__dato {
+      margin-top: 0.2rem;
+      font-size: 1.08rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--chocolate);
+    }
+
+    .contacto__aclaracion {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--cacao-claro);
+    }
+
+    .contacto__item .boton {
+      margin-top: 0.9rem;
+    }
+
+    /* Días de la semana: L a S abiertos, D cerrado */
+    .semana {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+    }
+
+    .semana__dia {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--rosa-claro);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--chocolate);
+    }
+
+    .semana__dia--cerrado {
+      border: 1.5px dashed var(--beige-oscuro);
+      background: transparent;
+      color: var(--cacao-claro);
+    }
+
+    /* El día de hoy se resalta con un anillo (lo marca JavaScript) */
+    .semana__dia--hoy {
+      box-shadow: 0 0 0 2px var(--blanco), 0 0 0 4px var(--chocolate);
+    }
+
+    /* Indicador "Abierto ahora / Cerrado ahora" */
+    .estado {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radio-pildora);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .estado::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .estado--abierto {
+      background: var(--verde-claro);
+      color: var(--verde-oscuro);
+    }
+
+    .estado--abierto::before {
+      animation: latir 1.8s ease-out infinite;
+    }
+
+    .estado--cerrado {
+      background: var(--beige);
+      color: var(--cacao);
+    }
+
+    /* --- Mapa ilustrativo --- */
+    .mapa {
+      position: relative;
+      min-height: 460px;
+      overflow: hidden;
+      border-radius: var(--radio-l);
+      background: var(--beige);
+      box-shadow: var(--sombra-media);
+    }
+
+    .mapa__dibujo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mapa__dibujo text {
+      font-family: var(--fuente-texto);
+    }
+
+    .mapa__pin {
+      animation: rebotar 2.4s ease-in-out infinite;
+    }
+
+    .mapa__sombra {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: encoger 2.4s ease-in-out infinite;
+    }
+
+    .mapa__rotulo {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radio-pildora);
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--cacao);
+    }
+
+    .mapa__tarjeta {
+      position: absolute;
+      left: 1.1rem;
+      right: 1.1rem;
+      bottom: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radio-m);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--sombra-suave);
+    }
+
+    .mapa__nombre {
+      display: block;
+      font-family: var(--fuente-titulos);
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--chocolate);
+    }
+
+    .mapa__direccion {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--cacao-claro);
+    }
+
+    .mapa__enlace {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--rosa-profundo);
+      text-decoration: underline;
+      text-decoration-color: rgba(162, 67, 90, 0.35);
+      text-underline-offset: 4px;
+      transition: text-decoration-color var(--transicion);
+    }
+
+    .mapa__enlace:hover {
+      text-decoration-color: currentColor;
+    }
+
+    .mapa__enlace .icono {
+      width: 16px;
+      height: 16px;
+    }
+
+
+    /* ==========================================================================
+       10. PIE DE PÁGINA
+       ========================================================================== */
+    .pie {
+      position: relative;
+      background: var(--chocolate-oscuro);
+      color: #E8D8C8;
+    }
+
+    /* Borde superior festoneado, como el filo de un mantel de repostería */
+    .pie::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% - 1px);
+      height: 14px;
+      background: radial-gradient(circle at 50% 100%, var(--chocolate-oscuro) 66%, transparent 69%) center bottom / 28px 14px repeat-x;
+    }
+
+    .pie__rejilla {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr 1.4fr 1.1fr;
+      gap: 2.5rem;
+      padding-block: 4.5rem 3rem;
+    }
+
+    .pie .marca__nombre {
+      color: var(--crema);
+    }
+
+    .pie .marca__lema {
+      color: var(--rosa);
+    }
+
+    .pie__frase {
+      max-width: 19rem;
+      margin-top: 1.2rem;
+      font-family: var(--fuente-titulos);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: #E8D8C8;
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    }
+
+    .pie__titulo {
+      margin-bottom: 1.1rem;
+      font-family: var(--fuente-texto);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rosa);
+    }
+
+    .pie__lista {
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.97rem;
+      line-height: 1.5;
+    }
+
+    .pie__enlace {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding-block: 0.15rem;
+      color: #E8D8C8;
+      transition: color var(--transicion);
+    }
+
+    .pie__enlace:hover {
+      color: var(--rosa);
+    }
+
+    .pie__enlace .icono {
+      width: 17px;
+      height: 17px;
+    }
+
+    .pie__aclaracion {
+      display: block;
+      font-size: 0.86rem;
+      color: #C9B4A4;
+    }
+
+    .pie__inferior {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 2rem;
+      padding-block: 1.5rem 2rem;
+      border-top: 1px solid rgba(246, 203, 209, 0.18);
+      font-size: 0.88rem;
+      color: #C9B4A4;
+    }
+
+
+    /* ==========================================================================
+       11. ANIMACIONES
+       ========================================================================== */
+    @keyframes subir {
+      from { opacity: 0; transform: translateY(26px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+
+    /* La cinta lleva 4 grupos idénticos: avanzar un 25 % crea un bucle perfecto */
+    @keyframes desfilar {
+      to { transform: translateX(-25%); }
+    }
+
+    @keyframes destacar {
+      0%   { transform: rotate(-1.6deg) scale(1); }
+      35%  { transform: rotate(1deg) scale(1.04); }
+      100% { transform: rotate(-1.6deg) scale(1); }
+    }
+
+    @keyframes aparecer-error {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes confirmar {
+      from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes trazar {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes latir {
+      0%   { box-shadow: 0 0 0 0 rgba(26, 127, 75, 0.5); }
+      70%  { box-shadow: 0 0 0 8px rgba(26, 127, 75, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(26, 127, 75, 0); }
+    }
+
+    @keyframes rebotar {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-9px); }
+    }
+
+    @keyframes encoger {
+      0%, 100% { transform: scale(1); opacity: 0.2; }
+      50%      { transform: scale(0.7); opacity: 0.1; }
+    }
+
+
+    /* ==========================================================================
+       12. DISEÑO ADAPTABLE (RESPONSIVE)
+       ========================================================================== */
+
+    /* --- Tabletas y portátiles pequeños --- */
+    @media (max-width: 1023px) {
+      .hero__rejilla {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero__texto {
+        max-width: 42rem;
+        margin-inline: auto;
+        text-align: center;
+      }
+
+      .hero__descripcion {
+        margin-inline: auto;
+      }
+
+      .hero__acciones,
+      .hero__detalles {
+        justify-content: center;
+      }
+
+      .hero__visual {
+        width: min(70%, 420px);
+        margin-top: 1.5rem;
+      }
+
+      .hero::before {
+        top: auto;
+        right: 50%;
+        bottom: -160px;
+        transform: translateX(50%);
+      }
+
+      .productos__rejilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      /* Pedidos: título, formulario y después el resumen */
+      .pedidos__rejilla {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+          "cabecera"
+          "formulario"
+          "lateral";
+      }
+
+      .pedidos__cabecera {
+        max-width: 40rem;
+        margin-inline: auto;
+        text-align: center;
+      }
+
+      /* Al centrarse, el antetítulo lleva una línea a cada lado */
+      .pedidos__cabecera .antetitulo::after {
+        content: '';
+        width: 26px;
+        height: 1.5px;
+        border-radius: 2px;
+        background: currentColor;
+        opacity: 0.65;
+      }
+
+      .pedidos__lateral {
+        position: static;
+      }
+
+      .pedidos__lateral-interior {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .aviso-demo {
+        margin-top: 0;
+      }
+
+      .contacto__rejilla {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .mapa {
+        min-height: 400px;
+      }
+
+      .pie__rejilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* --- Menú hamburguesa --- */
+    @media (max-width: 860px) {
+      :root {
+        --alto-encabezado: 70px;
+      }
+
+      .js .boton-menu {
+        display: block;
+      }
+
+      /* El menú se convierte en un panel desplegable bajo el encabezado */
+      .js .navegacion {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 0.6rem var(--margen-lateral) 1.25rem;
+        border-top: 1px solid rgba(74, 44, 32, 0.08);
+        border-radius: 0 0 24px 24px;
+        background: var(--crema);
+        box-shadow: 0 26px 40px -24px rgba(74, 44, 32, 0.45);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-12px);
+        transition: opacity 0.25s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+
+      .js .menu-abierto .navegacion {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition-delay: 0s;
+      }
+
+      .js .navegacion__lista {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+      }
+
+      .js .navegacion__enlace {
+        padding: 0.95rem 1.15rem;
+        border-radius: var(--radio-s);
+        font-size: 1.08rem;
+      }
+    }
+
+    /* --- Celulares --- */
+    @media (max-width: 639px) {
+      body {
+        font-size: 1rem;
+      }
+
+      .marca__icono {
+        width: 42px;
+        height: 42px;
+      }
+
+      .marca__nombre {
+        font-size: 1.28rem;
+      }
+
+      .hero__visual {
+        width: min(74%, 340px);
+      }
+
+      .hero__visual::before {
+        inset: 14px -14px -14px 14px;
+      }
+
+      .hero__sello {
+        left: -26px;
+        width: 92px;
+        height: 92px;
+      }
+
+      .hero__sello-centro {
+        width: 22px;
+        height: 22px;
+      }
+
+      .hero__nota {
+        top: -18px;
+        right: -22px;
+        font-size: 1.3rem;
+      }
+
+      .hero__nota svg {
+        width: 38px;
+      }
+
+      .hero__ficha {
+        left: -30px;
+        bottom: 26px;
+        gap: 0.6rem;
+        padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+        border-radius: 16px;
+      }
+
+      .hero__ficha-emoji {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 1.2rem;
+      }
+
+      .hero__ficha-nombre {
+        font-size: 0.95rem;
+      }
+
+      .hero__ficha-precio {
+        font-size: 0.78rem;
+      }
+
+      .hero__detalles {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .goteo {
+        height: 51px;
+        background-size: 360px 51px;
+      }
+
+      .productos__rejilla {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pedidos__lateral-interior {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+      }
+
+      .recibo {
+        width: 100%;
+      }
+
+      .formulario__rejilla {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .formulario__acciones .boton {
+        width: 100%;
+      }
+
+      .confirmacion {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .confirmacion__resumen div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .contacto__item {
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 0.85rem;
+      }
+
+      .contacto__icono {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+      }
+
+      .contacto__item .boton {
+        width: 100%;
+        padding-inline: 1rem;
+      }
+
+      .mapa {
+        min-height: 380px;
+      }
+
+      .pie__rejilla {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.25rem;
+        padding-block: 3.75rem 2.5rem;
+      }
+    }
+
+    /* --- Celulares pequeños --- */
+    @media (max-width: 480px) {
+      .hero__acciones .boton {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero__nota {
+        display: none;
+      }
+
+      .marca__lema {
+        letter-spacing: 0.26em;
+      }
+    }
+
+
+    /* ==========================================================================
+       13. PREFERENCIAS DE ACCESIBILIDAD
+       Si la persona pidió reducir el movimiento, se desactivan las animaciones.
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+      }
+
+      .js .revelar {
+        opacity: 1;
+        transform: none;
+      }
+
+      .js .cinta__pista {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ==========================================================================
+       ICONOS SVG REUTILIZABLES (se insertan con <use href="#...">)
+       ========================================================================== -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <!-- Logo: una casita con forma de capacillo y un corazón -->
+    <symbol id="icono-logo" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#F6CBD1"/>
+      <path d="M10 24 24 11l14 13" fill="none" stroke="#4A2C20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14.5 24h19l-2.2 12.5a2 2 0 0 1-2 1.5H18.7a2 2 0 0 1-2-1.5z" fill="#4A2C20"/>
+      <path transform="translate(17.5 23.5) scale(.54)" d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" fill="#F6CBD1"/>
+    </symbol>
+
+    <symbol id="icono-flecha" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icono-arriba" viewBox="0 0 24 24">
+      <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icono-externo" viewBox="0 0 24 24">
+      <path d="M8 16l8-8M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icono-corazon" viewBox="0 0 24 24">
+      <path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icono-calendario" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="5.5" width="16" height="14.5" rx="3"/>
+        <path d="M8 3.5v4M16 3.5v4M4 10.5h16M9.2 15.2l2 2 3.6-3.8"/>
+      </g>
+    </symbol>
+
+    <symbol id="icono-reloj" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 7.5V12l3 2"/>
+      </g>
+    </symbol>
+
+    <symbol id="icono-ubicacion" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s-6.5-5.9-6.5-11a6.5 6.5 0 0 1 13 0c0 5.1-6.5 11-6.5 11z"/>
+        <circle cx="12" cy="10" r="2.4"/>
+      </g>
+    </symbol>
+
+    <symbol id="icono-info" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 11v5M12 7.8v.2"/>
+      </g>
+    </symbol>
+
+    <symbol id="icono-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </symbol>
+  </svg>
+
+
+  <!-- ==========================================================================
+       ENCABEZADO (fijo al desplazarse) Y NAVEGACIÓN
+       ========================================================================== -->
+  <header class="encabezado" id="encabezado">
+    <div class="contenedor encabezado__interior">
+
+      <!-- Logo -->
+      <a class="marca" href="#inicio" aria-label="Dulce Hogar Repostería: ir al inicio">
+        <svg class="marca__icono" aria-hidden="true" focusable="false"><use href="#icono-logo"/></svg>
+        <span class="marca__texto">
+          <span class="marca__nombre">Dulce Hogar</span>
+          <span class="marca__lema">Repostería</span>
+        </span>
+      </a>
+
+      <!-- Botón hamburguesa (solo en celulares y tabletas) -->
+      <button class="boton-menu" id="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+        <span class="boton-menu__linea"></span>
+        <span class="boton-menu__linea"></span>
+        <span class="boton-menu__linea"></span>
+      </button>
+
+      <!-- Menú principal -->
+      <nav class="navegacion" id="menu-principal" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace es-activo" href="#inicio" aria-current="true">Inicio</a></li>
+          <li><a class="navegacion__enlace" href="#productos">Productos</a></li>
+          <li><a class="navegacion__enlace" href="#pedidos">Pedidos</a></li>
+          <li><a class="navegacion__enlace" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main id="contenido">
+
+    <!-- ========================================================================
+         INICIO (HERO)
+         ======================================================================== -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
+      <div class="contenedor hero__rejilla">
+
+        <!-- Texto de bienvenida -->
+        <div class="hero__texto">
+          <p class="hero__insignia">
+            <span class="hero__insignia-punto" aria-hidden="true"></span>
+            Repostería artesanal en Licey al Medio
+          </p>
+
+          <h1 class="hero__titulo" id="titulo-inicio">Bienvenidos a Dulce Hogar, donde cada postre <em>sabe a casa</em></h1>
+
+          <p class="hero__descripcion">Somos una repostería familiar de Las Palomas. Horneamos por encargo bizcochos, galletas, flan y tres leches con recetas caseras y el cariño de siempre.</p>
+
+          <div class="hero__acciones">
+            <a class="boton boton--primario" href="#pedidos">
+              Haz tu pedido
+              <svg class="icono boton__flecha" aria-hidden="true" focusable="false"><use href="#icono-flecha"/></svg>
+            </a>
+            <a class="boton boton--secundario" href="#productos">Ver nuestros productos</a>
+          </div>
+
+          <ul class="hero__detalles">
+            <li class="hero__detalle">
+              <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-corazon"/></svg>
+              Recetas caseras
+            </li>
+            <li class="hero__detalle">
+              <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-calendario"/></svg>
+              Hecho por encargo
+            </li>
+            <li class="hero__detalle">
+              <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-reloj"/></svg>
+              Lunes a sábado, 8:00&nbsp;a.&nbsp;m. – 6:00&nbsp;p.&nbsp;m.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Fotografía principal con elementos decorativos -->
+        <div class="hero__visual">
+
+          <!-- Chispas de repostería -->
+          <svg class="hero__chispas" viewBox="0 0 570 687" aria-hidden="true" focusable="false">
+            <g fill="#E59AA9">
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(22 250) rotate(-30)"/>
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(196 22) rotate(22)"/>
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(552 236) rotate(26)"/>
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(330 676) rotate(30)"/>
+            </g>
+            <g fill="#4A2C20">
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(36 338) rotate(42)"/>
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(300 14) rotate(-24)"/>
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(548 330) rotate(-42)"/>
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(160 670) rotate(-18)"/>
+            </g>
+            <g fill="#E4D0B4">
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(18 424) rotate(8)"/>
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(360 30) rotate(55)"/>
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(556 428) rotate(64)"/>
+              <rect x="-10" y="-3.5" width="20" height="7" rx="3.5" transform="translate(470 668) rotate(-50)"/>
+            </g>
+          </svg>
+
+          <!-- Foto dentro de un marco en forma de arco -->
+          <div class="hero__marco">
+            <span class="hero__emoji" aria-hidden="true">🧁</span>
+            <img class="hero__imagen" data-respaldo
+                 src="https://images.pexels.com/photos/29192543/pexels-photo-29192543.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800"
+                 alt="Bizcocho artesanal decorado en tonos pastel sobre la mesa de una cocina acogedora"
+                 width="800" height="1200" fetchpriority="high" decoding="async">
+          </div>
+
+          <!-- Sello giratorio -->
+          <div class="hero__sello" aria-hidden="true">
+            <svg class="hero__sello-texto" viewBox="0 0 120 120" focusable="false">
+              <defs>
+                <path id="circulo-sello" d="M16 60a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/>
+              </defs>
+              <circle cx="60" cy="60" r="60" fill="#4A2C20"/>
+              <circle cx="60" cy="60" r="33" fill="#F6CBD1"/>
+              <!-- Dos frases centradas en su tramo del círculo y dos puntos separadores -->
+              <text fill="#FBF4E9" font-size="10" font-weight="700" letter-spacing="1.6" text-anchor="middle">
+                <textPath href="#circulo-sello" startOffset="21.4%">HECHO EN CASA</textPath>
+                <textPath href="#circulo-sello" startOffset="71.4%">HORNEADO CON AMOR</textPath>
+              </text>
+              <circle cx="12.5" cy="60" r="1.7" fill="#F6CBD1"/>
+              <circle cx="102.7" cy="39.1" r="1.7" fill="#F6CBD1"/>
+            </svg>
+            <svg class="hero__sello-centro" viewBox="0 0 24 24" focusable="false">
+              <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <!-- Nota manuscrita -->
+          <p class="hero__nota" aria-hidden="true">
+            ¡recién<br>horneado!
+            <svg viewBox="0 0 60 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M50 4C52 26 38 42 10 46"/>
+              <path d="M22 36 9 46l14 7"/>
+            </svg>
+          </p>
+
+          <!-- Ficha flotante con un producto de la carta -->
+          <div class="hero__ficha">
+            <span class="hero__ficha-emoji" aria-hidden="true">🍰</span>
+            <p>
+              <span class="hero__ficha-nombre">Tres leches</span>
+              <span class="hero__ficha-precio">RD$175 la porción</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================
+         PRODUCTOS
+         ======================================================================== -->
+    <section class="productos" id="productos" aria-labelledby="titulo-productos">
+
+      <!-- Cinta decorativa con texto en movimiento (JavaScript duplica el grupo) -->
+      <div class="cinta" aria-hidden="true">
+        <div class="cinta__pista">
+          <div class="cinta__grupo">
+            <span class="cinta__texto">Bizcocho de vainilla</span>
+            <span class="cinta__texto">Bizcocho de chocolate</span>
+            <span class="cinta__texto">Bizcocho de piña</span>
+            <span class="cinta__texto">Galletas de avena</span>
+            <span class="cinta__texto">Flan de caramelo</span>
+            <span class="cinta__texto">Tres leches</span>
+            <span class="cinta__texto">Hecho en casa</span>
+            <span class="cinta__texto">Horneado con amor</span>
+          </div>
+        </div>
+      </div>
+      <!-- Glaseado que gotea desde la cinta -->
+      <div class="goteo" aria-hidden="true"></div>
+
+      <div class="contenedor productos__contenido">
+
+        <header class="seccion__cabecera revelar">
+          <p class="antetitulo antetitulo--doble">Recién salidos del horno</p>
+          <h2 class="seccion__titulo" id="titulo-productos">Nuestros <em>Deliciosos</em> Productos</h2>
+          <p class="seccion__texto">Seis clásicos de la casa, preparados por encargo. Elige tu favorito y pídelo en línea en un momento.</p>
+        </header>
+
+        <ul class="productos__rejilla">
+
+          <!-- Producto 1 -->
+          <li class="revelar">
+            <article class="producto">
+              <div class="producto__media">
+                <span class="producto__emoji" aria-hidden="true">🎂</span>
+                <img class="producto__imagen" data-respaldo
+                     src="https://images.pexels.com/photos/1359334/pexels-photo-1359334.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+                     alt="Bizcocho de vainilla recién horneado, con corteza dorada, sobre una rejilla"
+                     width="1200" height="627" loading="lazy" decoding="async">
+                <span class="producto__etiqueta">Bizcocho</span>
+              </div>
+              <div class="producto__cuerpo">
+                <h3 class="producto__nombre">Bizcocho de vainilla</h3>
+                <p class="producto__descripcion">Esponjoso y suave, con el aroma clásico de la vainilla. El de toda la vida.</p>
+                <div class="producto__pie">
+                  <p class="producto__precio"><span class="precio__monto">RD$650</span></p>
+                  <a class="producto__pedir" href="#pedidos" data-pedir="Bizcocho de vainilla">
+                    Pedir<span class="solo-lectores"> Bizcocho de vainilla</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-flecha"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Producto 2 -->
+          <li class="revelar">
+            <article class="producto">
+              <div class="producto__media">
+                <span class="producto__emoji" aria-hidden="true">🍫</span>
+                <img class="producto__imagen" data-respaldo
+                     src="https://images.pexels.com/photos/2144200/pexels-photo-2144200.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+                     alt="Bizcocho de chocolate decorado con fresas y crema"
+                     width="1200" height="627" loading="lazy" decoding="async">
+                <span class="producto__etiqueta">Bizcocho</span>
+              </div>
+              <div class="producto__cuerpo">
+                <h3 class="producto__nombre">Bizcocho de chocolate</h3>
+                <p class="producto__descripcion">Húmedo e intenso, para quienes nunca le dicen que no al chocolate.</p>
+                <div class="producto__pie">
+                  <p class="producto__precio"><span class="precio__monto">RD$700</span></p>
+                  <a class="producto__pedir" href="#pedidos" data-pedir="Bizcocho de chocolate">
+                    Pedir<span class="solo-lectores"> Bizcocho de chocolate</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-flecha"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Producto 3 -->
+          <li class="revelar">
+            <article class="producto">
+              <div class="producto__media">
+                <span class="producto__emoji" aria-hidden="true">🍍</span>
+                <img class="producto__imagen" data-respaldo
+                     src="https://images.pexels.com/photos/34637993/pexels-photo-34637993.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+                     alt="Bizcocho de piña casero servido en porciones"
+                     width="1200" height="627" loading="lazy" decoding="async">
+                <span class="producto__etiqueta">Bizcocho</span>
+              </div>
+              <div class="producto__cuerpo">
+                <h3 class="producto__nombre">Bizcocho de piña</h3>
+                <p class="producto__descripcion">Dulce y tropical, con el sabor de la piña en cada bocado. Ideal para celebrar.</p>
+                <div class="producto__pie">
+                  <p class="producto__precio"><span class="precio__monto">RD$1,300</span></p>
+                  <a class="producto__pedir" href="#pedidos" data-pedir="Bizcocho de piña">
+                    Pedir<span class="solo-lectores"> Bizcocho de piña</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-flecha"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Producto 4 -->
+          <li class="revelar">
+            <article class="producto">
+              <div class="producto__media">
+                <span class="producto__emoji" aria-hidden="true">🍪</span>
+                <img class="producto__imagen" data-respaldo
+                     src="https://images.pexels.com/photos/10688029/pexels-photo-10688029.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+                     alt="Galletas de avena apiladas sobre una tabla de madera"
+                     width="1200" height="627" loading="lazy" decoding="async">
+                <span class="producto__etiqueta">Galletas</span>
+              </div>
+              <div class="producto__cuerpo">
+                <h3 class="producto__nombre">Galletas de avena</h3>
+                <p class="producto__descripcion">Doraditas por fuera y tiernas por dentro. Perfectas para acompañar el café.</p>
+                <div class="producto__pie">
+                  <p class="producto__precio"><span class="precio__monto">RD$250</span> <span class="precio__unidad">la docena</span></p>
+                  <a class="producto__pedir" href="#pedidos" data-pedir="Galletas de avena">
+                    Pedir<span class="solo-lectores"> Galletas de avena</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-flecha"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Producto 5 -->
+          <li class="revelar">
+            <article class="producto">
+              <div class="producto__media">
+                <span class="producto__emoji" aria-hidden="true">🍮</span>
+                <img class="producto__imagen" data-respaldo
+                     src="https://images.pexels.com/photos/9080141/pexels-photo-9080141.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+                     alt="Flan de caramelo servido en un plato decorado"
+                     width="1200" height="627" loading="lazy" decoding="async">
+                <span class="producto__etiqueta">Postre</span>
+              </div>
+              <div class="producto__cuerpo">
+                <h3 class="producto__nombre">Flan de caramelo</h3>
+                <p class="producto__descripcion">Cremoso y delicado, bañado en caramelo dorado. Un final feliz para cualquier comida.</p>
+                <div class="producto__pie">
+                  <p class="producto__precio"><span class="precio__monto">RD$400</span></p>
+                  <a class="producto__pedir" href="#pedidos" data-pedir="Flan de caramelo">
+                    Pedir<span class="solo-lectores"> Flan de caramelo</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-flecha"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Producto 6 -->
+          <li class="revelar">
+            <article class="producto">
+              <div class="producto__media">
+                <span class="producto__emoji" aria-hidden="true">🍰</span>
+                <img class="producto__imagen" data-respaldo
+                     src="https://images.pexels.com/photos/37228442/pexels-photo-37228442.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+                     alt="Porción de tres leches decorada con cerezas"
+                     width="1200" height="627" loading="lazy" decoding="async">
+                <span class="producto__etiqueta">Postre</span>
+              </div>
+              <div class="producto__cuerpo">
+                <h3 class="producto__nombre">Tres leches</h3>
+                <p class="producto__descripcion">Bien mojadito y cremoso, servido frío. Un clásico que nunca falla.</p>
+                <div class="producto__pie">
+                  <p class="producto__precio"><span class="precio__monto">RD$175</span> <span class="precio__unidad">la porción</span></p>
+                  <a class="producto__pedir" href="#pedidos" data-pedir="Tres leches">
+                    Pedir<span class="solo-lectores"> Tres leches</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-flecha"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================
+         PEDIDOS
+         ======================================================================== -->
+    <section class="pedidos" id="pedidos" aria-labelledby="titulo-pedidos">
+      <div class="contenedor pedidos__rejilla">
+
+        <!-- Título e introducción -->
+        <header class="pedidos__cabecera revelar">
+          <p class="antetitulo">Hecho por encargo</p>
+          <h2 class="seccion__titulo" id="titulo-pedidos">Realiza tu <em>Pedido</em></h2>
+          <p class="seccion__texto">Cuéntanos qué se te antoja y para cuándo lo necesitas. Completa el formulario y revisa el resumen antes de registrar tu pedido.</p>
+        </header>
+
+        <!-- Formulario -->
+        <div class="pedidos__formulario revelar">
+          <div class="formulario-tarjeta">
+
+            <!-- Confirmación: aparece cuando el formulario se envía con datos válidos -->
+            <div class="confirmacion" id="confirmacion" role="status" tabindex="-1" hidden>
+              <svg class="confirmacion__icono" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+                <circle class="confirmacion__circulo" cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                <path class="confirmacion__marca" d="M17 29.5l7.5 7.5L40 21" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <p class="confirmacion__sello">Demostración</p>
+                <h3 class="confirmacion__titulo">¡Pedido registrado correctamente!</h3>
+                <p class="confirmacion__texto" id="confirmacion-saludo">Tu pedido quedó registrado como demostración.</p>
+                <dl class="confirmacion__resumen">
+                  <div><dt>Producto</dt><dd id="confirmacion-producto"></dd></div>
+                  <div><dt>Entrega</dt><dd id="confirmacion-fecha"></dd></div>
+                  <div><dt>Contacto</dt><dd id="confirmacion-contacto"></dd></div>
+                  <div id="confirmacion-fila-comentarios" hidden><dt>Comentarios</dt><dd id="confirmacion-comentarios"></dd></div>
+                </dl>
+                <p class="confirmacion__nota"><strong>Importante:</strong> este sitio es una demostración sin backend ni base de datos. Tu pedido <strong>no fue enviado</strong> a la repostería ni se guardó en ningún servidor.</p>
+                <button class="boton boton--secundario boton--pequeno" type="button" id="cerrar-confirmacion">Entendido</button>
+              </div>
+            </div>
+
+            <!-- novalidate: la validación la hace JavaScript para mostrar mensajes propios -->
+            <form class="formulario" id="formulario-pedido" novalidate>
+
+              <div class="formulario__cabecera">
+                <h3 class="formulario__titulo">Datos del pedido</h3>
+                <p class="formulario__nota">Los campos con <span class="campo__requerido">*</span> son obligatorios.</p>
+              </div>
+
+              <div class="formulario__rejilla">
+
+                <!-- Nombre completo -->
+                <div class="campo campo--completo">
+                  <label class="campo__etiqueta" for="nombre">
+                    <span>Nombre completo <span class="campo__requerido" aria-hidden="true">*</span></span>
+                  </label>
+                  <input class="campo__entrada" type="text" id="nombre" name="nombre" placeholder="Ej.: María Pérez" autocomplete="name" maxlength="80" required aria-describedby="error-nombre">
+                  <p class="campo__error" id="error-nombre"></p>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="campo">
+                  <label class="campo__etiqueta" for="telefono">
+                    <span>Teléfono <span class="campo__requerido" aria-hidden="true">*</span></span>
+                  </label>
+                  <input class="campo__entrada" type="tel" id="telefono" name="telefono" placeholder="809-000-0000" autocomplete="tel" inputmode="tel" maxlength="20" required aria-describedby="error-telefono">
+                  <p class="campo__error" id="error-telefono"></p>
+                </div>
+
+                <!-- Correo electrónico -->
+                <div class="campo">
+                  <label class="campo__etiqueta" for="correo">
+                    <span>Correo electrónico <span class="campo__requerido" aria-hidden="true">*</span></span>
+                  </label>
+                  <input class="campo__entrada" type="email" id="correo" name="correo" placeholder="nombre@correo.com" autocomplete="email" maxlength="100" required aria-describedby="error-correo">
+                  <p class="campo__error" id="error-correo"></p>
+                </div>
+
+                <!-- Producto (lista desplegable con los 6 productos) -->
+                <div class="campo">
+                  <label class="campo__etiqueta" for="producto">
+                    <span>Producto <span class="campo__requerido" aria-hidden="true">*</span></span>
+                  </label>
+                  <select class="campo__entrada" id="producto" name="producto" required aria-describedby="error-producto">
+                    <option value="" selected disabled hidden>Selecciona un producto</option>
+                    <option value="Bizcocho de vainilla" data-precio="RD$650" data-emoji="🎂">Bizcocho de vainilla — RD$650</option>
+                    <option value="Bizcocho de chocolate" data-precio="RD$700" data-emoji="🍫">Bizcocho de chocolate — RD$700</option>
+                    <option value="Bizcocho de piña" data-precio="RD$1,300" data-emoji="🍍">Bizcocho de piña — RD$1,300</option>
+                    <option value="Galletas de avena" data-precio="RD$250 la docena" data-emoji="🍪">Galletas de avena — RD$250 la docena</option>
+                    <option value="Flan de caramelo" data-precio="RD$400" data-emoji="🍮">Flan de caramelo — RD$400</option>
+                    <option value="Tres leches" data-precio="RD$175 la porción" data-emoji="🍰">Tres leches — RD$175 la porción</option>
+                  </select>
+                  <p class="campo__error" id="error-producto"></p>
+                </div>
+
+                <!-- Fecha de entrega -->
+                <div class="campo">
+                  <label class="campo__etiqueta" for="fecha">
+                    <span>Fecha de entrega <span class="campo__requerido" aria-hidden="true">*</span></span>
+                  </label>
+                  <input class="campo__entrada" type="date" id="fecha" name="fecha" required aria-describedby="error-fecha ayuda-fecha">
+                  <p class="campo__error" id="error-fecha"></p>
+                  <p class="campo__ayuda" id="ayuda-fecha">Atendemos de lunes a sábado, de 8:00&nbsp;a.&nbsp;m. a 6:00&nbsp;p.&nbsp;m.</p>
+                </div>
+
+                <!-- Comentarios adicionales (opcional) -->
+                <div class="campo campo--completo">
+                  <label class="campo__etiqueta" for="comentarios">
+                    <span>Comentarios adicionales <span class="campo__opcional">(opcional)</span></span>
+                    <span class="campo__opcional" id="contador-comentarios" aria-hidden="true">0/300</span>
+                  </label>
+                  <textarea class="campo__entrada" id="comentarios" name="comentarios" rows="4" maxlength="300" placeholder="Ej.: dedicatoria, cantidad o cualquier detalle de tu pedido."></textarea>
+                </div>
+
+              </div>
+
+              <!-- Aviso general de errores (lo rellena JavaScript) -->
+              <p class="formulario__aviso" id="aviso-formulario" role="alert" hidden></p>
+
+              <div class="formulario__acciones">
+                <button class="boton boton--primario" type="submit">
+                  Registrar pedido
+                  <svg class="icono boton__flecha" aria-hidden="true" focusable="false"><use href="#icono-flecha"/></svg>
+                </button>
+                <p class="formulario__legal">Formulario de demostración: el pedido no se envía a la repostería.</p>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Resumen en tiempo real y aviso -->
+        <aside class="pedidos__lateral" aria-label="Resumen del pedido">
+          <div class="pedidos__lateral-interior revelar">
+
+            <div class="recibo" id="recibo">
+              <p class="recibo__marca">Dulce Hogar Repostería</p>
+              <p class="recibo__subtitulo">Resumen de tu pedido</p>
+              <div class="recibo__producto">
+                <span class="recibo__emoji" id="recibo-emoji" aria-hidden="true">🧁</span>
+                <p>
+                  <strong class="recibo__nombre" id="recibo-producto">Elige un producto</strong>
+                  <span class="recibo__precio" id="recibo-precio">El precio aparecerá aquí</span>
+                </p>
+              </div>
+              <dl class="recibo__datos">
+                <div><dt>Entrega</dt><dd id="recibo-fecha">Por definir</dd></div>
+              </dl>
+              <p class="recibo__pie">Demostración · sin envío real</p>
+            </div>
+
+            <p class="aviso-demo">
+              <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-info"/></svg>
+              <span><strong>Formulario de demostración.</strong> Esta página no tiene backend ni base de datos: tus datos se validan en el navegador y el pedido no se envía a la repostería.</span>
+            </p>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================================
+         CONTACTO
+         ======================================================================== -->
+    <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+
+        <header class="seccion__cabecera revelar">
+          <p class="antetitulo antetitulo--doble">Contacto</p>
+          <h2 class="seccion__titulo" id="titulo-contacto">Ven por tu postre o <em>escríbenos</em></h2>
+          <p class="seccion__texto">Visítanos en nuestro horario de atención o envíanos un mensaje por WhatsApp. Será un gusto atenderte.</p>
+        </header>
+
+        <div class="contacto__rejilla">
+
+          <!-- Datos del negocio -->
+          <address class="contacto__tarjeta revelar">
+            <p class="contacto__nombre">
+              <svg class="contacto__logo" aria-hidden="true" focusable="false"><use href="#icono-logo"/></svg>
+              Dulce Hogar Repostería
+            </p>
+
+            <ul class="contacto__lista">
+
+              <!-- Dirección -->
+              <li class="contacto__item">
+                <span class="contacto__icono">
+                  <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-ubicacion"/></svg>
+                </span>
+                <div>
+                  <p class="contacto__etiqueta">Dirección</p>
+                  <p class="contacto__dato">Calle Principal #12, Las Palomas, Licey al Medio, Santiago.</p>
+                </div>
+              </li>
+
+              <!-- Horario -->
+              <li class="contacto__item">
+                <span class="contacto__icono">
+                  <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-reloj"/></svg>
+                </span>
+                <div>
+                  <p class="contacto__etiqueta">Horario</p>
+                  <p class="contacto__dato">Lunes a sábado, de 8:00&nbsp;a.&nbsp;m. a 6:00&nbsp;p.&nbsp;m.</p>
+                  <!-- Semana ilustrada: JavaScript resalta el día de hoy -->
+                  <ul class="semana" aria-hidden="true">
+                    <li class="semana__dia">L</li>
+                    <li class="semana__dia">M</li>
+                    <li class="semana__dia">M</li>
+                    <li class="semana__dia">J</li>
+                    <li class="semana__dia">V</li>
+                    <li class="semana__dia">S</li>
+                    <li class="semana__dia semana__dia--cerrado">D</li>
+                  </ul>
+                  <p class="estado" id="estado-horario" title="Según la hora de República Dominicana" hidden></p>
+                </div>
+              </li>
+
+              <!-- WhatsApp -->
+              <li class="contacto__item">
+                <span class="contacto__icono contacto__icono--whatsapp">
+                  <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-whatsapp"/></svg>
+                </span>
+                <div>
+                  <p class="contacto__etiqueta">WhatsApp</p>
+                  <p class="contacto__dato">809-000-0000 <span class="contacto__aclaracion">(número de prueba)</span></p>
+                  <a class="boton boton--whatsapp" href="https://wa.me/18090000000?text=Hola%2C%20Dulce%20Hogar%20Reposter%C3%ADa.%20Me%20gustar%C3%ADa%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer">
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-whatsapp"/></svg>
+                    Escribir por WhatsApp
+                    <span class="solo-lectores">(se abre en una pestaña nueva)</span>
+                  </a>
+                </div>
+              </li>
+
+            </ul>
+          </address>
+
+          <!-- Mapa ilustrativo (dibujo decorativo, no es un mapa real) -->
+          <div class="mapa revelar">
+            <svg class="mapa__dibujo" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrativo: Dulce Hogar Repostería en la Calle Principal de Las Palomas, Licey al Medio">
+              <rect width="600" height="520" fill="#F1E3CD"/>
+
+              <!-- Zonas verdes -->
+              <path d="M236 0h176c8 44-12 86-52 98-44 13-98-6-116-46-7-17-9-35-8-52z" fill="#DDE7D2"/>
+              <path d="M470 388c42-22 92-22 130-6v138H452c-10-48-12-104 18-132z" fill="#DDE7D2"/>
+              <g fill="#C2D4B6">
+                <circle cx="292" cy="36" r="13"/>
+                <circle cx="336" cy="58" r="9"/>
+                <circle cx="370" cy="30" r="7"/>
+                <circle cx="540" cy="400" r="12"/>
+                <circle cx="566" cy="484" r="10"/>
+                <circle cx="500" cy="492" r="8"/>
+              </g>
+
+              <!-- Casas -->
+              <g fill="#E6D3B7">
+                <rect x="60" y="44" width="70" height="40" rx="8"/>
+                <rect x="38" y="172" width="58" height="42" rx="8"/>
+                <rect x="112" y="186" width="40" height="52" rx="8"/>
+                <rect x="46" y="372" width="64" height="44" rx="8"/>
+                <rect x="252" y="150" width="54" height="44" rx="8"/>
+                <rect x="322" y="170" width="70" height="40" rx="8"/>
+                <rect x="262" y="356" width="48" height="56" rx="8"/>
+                <rect x="330" y="340" width="62" height="42" rx="8"/>
+                <rect x="482" y="140" width="56" height="40" rx="8"/>
+                <rect x="488" y="268" width="66" height="46" rx="8"/>
+              </g>
+              <g fill="#F6CBD1">
+                <rect x="216" y="226" width="56" height="40" rx="9"/>
+                <rect x="128" y="386" width="36" height="36" rx="8"/>
+              </g>
+
+              <!-- Calles -->
+              <g fill="none" stroke="#FFFDF8" stroke-linecap="round">
+                <path d="M-40 118C160 148 380 88 640 108" stroke-width="16"/>
+                <path d="M-40 468C200 440 400 470 640 424" stroke-width="14"/>
+                <path d="M190-40c10 180-20 370 25 600" stroke-width="22"/>
+                <path d="M440-40c-20 160 20 340-10 600" stroke-width="22"/>
+                <path id="calle-principal" d="M-40 330C140 300 300 300 640 210" stroke-width="36"/>
+              </g>
+              <text fill="#9A7F6D" font-size="12.5" font-weight="700" letter-spacing="3.5" dy="4.5">
+                <textPath href="#calle-principal" startOffset="56%">CALLE PRINCIPAL</textPath>
+              </text>
+
+              <!-- Marcador de la repostería -->
+              <g transform="translate(240 290)">
+                <ellipse class="mapa__sombra" rx="26" ry="9" fill="#4A2C20" opacity=".2"/>
+                <g class="mapa__pin">
+                  <path d="M0 0C-5-9-22-24-22-42a22 22 0 1 1 44 0C22-24 5-9 0 0z" fill="#4A2C20"/>
+                  <circle cy="-42" r="13" fill="#F6CBD1"/>
+                  <path transform="translate(-7.5 -50.75) scale(.625)" d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" fill="#4A2C20"/>
+                </g>
+              </g>
+            </svg>
+
+            <span class="mapa__rotulo">Mapa ilustrativo</span>
+
+            <div class="mapa__tarjeta">
+              <p>
+                <span class="mapa__nombre">Dulce Hogar Repostería</span>
+                <span class="mapa__direccion">Calle Principal #12, Las Palomas</span>
+              </p>
+              <a class="mapa__enlace" href="https://www.google.com/maps/search/?api=1&query=Las%20Palomas%2C%20Licey%20al%20Medio%2C%20Santiago%2C%20Rep%C3%BAblica%20Dominicana" target="_blank" rel="noopener noreferrer">
+                Ver la zona en Google Maps
+                <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-externo"/></svg>
+                <span class="solo-lectores">(se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================================
+       PIE DE PÁGINA
+       ========================================================================== -->
+  <footer class="pie">
+    <div class="contenedor">
+
+      <div class="pie__rejilla">
+
+        <!-- Nombre del negocio y frase -->
+        <div>
+          <a class="marca" href="#inicio" aria-label="Dulce Hogar Repostería: volver al inicio">
+            <svg class="marca__icono" aria-hidden="true" focusable="false"><use href="#icono-logo"/></svg>
+            <span class="marca__texto">
+              <span class="marca__nombre">Dulce Hogar</span>
+              <span class="marca__lema">Repostería</span>
+            </span>
+          </a>
+          <p class="pie__frase">Postres hechos en casa, con el cariño de siempre.</p>
+        </div>
+
+        <!-- Enlaces de navegación -->
+        <nav aria-label="Navegación del pie de página">
+          <h2 class="pie__titulo">Navegación</h2>
+          <ul class="pie__lista">
+            <li><a class="pie__enlace" href="#inicio">Inicio</a></li>
+            <li><a class="pie__enlace" href="#productos">Productos</a></li>
+            <li><a class="pie__enlace" href="#pedidos">Pedidos</a></li>
+            <li><a class="pie__enlace" href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <!-- Información de contacto -->
+        <div>
+          <h2 class="pie__titulo">Contacto</h2>
+          <address>
+            <ul class="pie__lista">
+              <li>Calle Principal #12, Las Palomas, Licey al Medio, Santiago.</li>
+              <li>
+                <a class="pie__enlace" href="https://wa.me/18090000000?text=Hola%2C%20Dulce%20Hogar%20Reposter%C3%ADa.%20Me%20gustar%C3%ADa%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer">
+                  <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-whatsapp"/></svg>
+                  WhatsApp: 809-000-0000
+                  <span class="solo-lectores">(se abre en una pestaña nueva)</span>
+                </a>
+                <span class="pie__aclaracion">(número de prueba)</span>
+              </li>
+            </ul>
+          </address>
+        </div>
+
+        <!-- Horario -->
+        <div>
+          <h2 class="pie__titulo">Horario</h2>
+          <ul class="pie__lista">
+            <li>Lunes a sábado</li>
+            <li>De 8:00&nbsp;a.&nbsp;m. a 6:00&nbsp;p.&nbsp;m.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="pie__inferior">
+        <p>&copy; <span id="anio">2026</span> Dulce Hogar Repostería. Todos los derechos reservados.</p>
+        <p>Sitio web de demostración · Fotografías de Pexels</p>
+        <a class="pie__enlace" href="#inicio">
+          Volver arriba
+          <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-arriba"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ==========================================================================
+       JAVASCRIPT PURO (sin librerías)
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       DULCE HOGAR REPOSTERÍA · Comportamiento de la página
+       --------------------------------------------------------------------------
+       ÍNDICE
+       1. Utilidades
+       2. Menú móvil (hamburguesa)
+       3. Encabezado: sombra al desplazarse y enlace activo
+       4. Animaciones de aparición al hacer scroll
+       5. Imágenes con respaldo y cinta animada
+       6. Formulario: validación, resumen del pedido y confirmación
+       7. Horario: día actual y estado abierto / cerrado
+       8. Año del copyright
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         1. UTILIDADES
+         ------------------------------------------------------------------------ */
+      const $ = (selector, contexto = document) => contexto.querySelector(selector);
+      const $$ = (selector, contexto = document) => Array.from(contexto.querySelectorAll(selector));
+      const dosDigitos = (numero) => String(numero).padStart(2, '0');
+      const capitalizar = (texto) => texto.charAt(0).toLocaleUpperCase('es') + texto.slice(1);
+      const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+      /* ------------------------------------------------------------------------
+         2. MENÚ MÓVIL (HAMBURGUESA)
+         ------------------------------------------------------------------------ */
+      const encabezado = $('#encabezado');
+      const botonMenu = $('#boton-menu');
+      const menu = $('#menu-principal');
+
+      const menuEstaAbierto = () => botonMenu.getAttribute('aria-expanded') === 'true';
+
+      function alternarMenu(abrir) {
+        encabezado.classList.toggle('menu-abierto', abrir);
+        botonMenu.setAttribute('aria-expanded', String(abrir));
+        botonMenu.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+      }
+
+      // Abrir o cerrar con el botón
+      botonMenu.addEventListener('click', () => alternarMenu(!menuEstaAbierto()));
+
+      // Cerrar al elegir un enlace del menú
+      menu.addEventListener('click', (evento) => {
+        if (evento.target.closest('a')) alternarMenu(false);
+      });
+
+      // Cerrar al hacer clic fuera del encabezado
+      document.addEventListener('click', (evento) => {
+        if (menuEstaAbierto() && !encabezado.contains(evento.target)) alternarMenu(false);
+      });
+
+      // Cerrar con la tecla Escape
+      document.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape' && menuEstaAbierto()) {
+          alternarMenu(false);
+          botonMenu.focus();
+        }
+      });
+
+      // Cerrar si la pantalla crece hasta el tamaño de escritorio
+      const consultaEscritorio = window.matchMedia('(min-width: 861px)');
+      const alCambiarTamano = (evento) => {
+        if (evento.matches) alternarMenu(false);
+      };
+      if (consultaEscritorio.addEventListener) {
+        consultaEscritorio.addEventListener('change', alCambiarTamano);
+      } else if (consultaEscritorio.addListener) {
+        consultaEscritorio.addListener(alCambiarTamano); // navegadores antiguos
+      }
+
+
+      /* ------------------------------------------------------------------------
+         3. ENCABEZADO: SOMBRA AL DESPLAZARSE Y ENLACE ACTIVO
+         ------------------------------------------------------------------------ */
+      const actualizarSombra = () => {
+        encabezado.classList.toggle('encabezado--elevado', window.scrollY > 8);
+      };
+      actualizarSombra();
+      window.addEventListener('scroll', actualizarSombra, { passive: true });
+
+      // Resalta en el menú la sección que se está viendo
+      const enlacesMenu = $$('.navegacion__enlace');
+
+      function marcarEnlaceActivo(idSeccion) {
+        enlacesMenu.forEach((enlace) => {
+          const esActivo = enlace.getAttribute('href') === `#${idSeccion}`;
+          enlace.classList.toggle('es-activo', esActivo);
+          if (esActivo) {
+            enlace.setAttribute('aria-current', 'true');
+          } else {
+            enlace.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observadorSecciones = new IntersectionObserver((entradas) => {
+          entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) marcarEnlaceActivo(entrada.target.id);
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+
+        $$('main > section[id]').forEach((seccion) => observadorSecciones.observe(seccion));
+      }
+
+
+      /* ------------------------------------------------------------------------
+         4. ANIMACIONES DE APARICIÓN AL HACER SCROLL
+         ------------------------------------------------------------------------ */
+      const elementosPorRevelar = $$('.revelar');
+
+      // Las tarjetas de producto aparecen escalonadas, fila por fila
+      $$('.productos__rejilla > li').forEach((tarjeta, indice) => {
+        tarjeta.style.setProperty('--retraso', `${(indice % 3) * 90}ms`);
+      });
+
+      if ('IntersectionObserver' in window && !prefiereMenosMovimiento) {
+        const observadorRevelar = new IntersectionObserver((entradas, observador) => {
+          entradas.forEach((entrada) => {
+            if (!entrada.isIntersecting) return;
+            entrada.target.classList.add('es-visible');
+            observador.unobserve(entrada.target);
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        elementosPorRevelar.forEach((elemento) => observadorRevelar.observe(elemento));
+      } else {
+        elementosPorRevelar.forEach((elemento) => elemento.classList.add('es-visible'));
+      }
+
+
+      /* ------------------------------------------------------------------------
+         5. IMÁGENES CON RESPALDO Y CINTA ANIMADA
+         ------------------------------------------------------------------------ */
+      // Si una foto no carga, se oculta y queda visible el emoji que hay debajo
+      $$('img[data-respaldo]').forEach((imagen) => {
+        const usarRespaldo = () => imagen.classList.add('es-rota');
+        imagen.addEventListener('error', usarRespaldo);
+        if (imagen.complete && imagen.naturalWidth === 0) usarRespaldo();
+      });
+
+      // La cinta necesita 4 grupos idénticos para moverse en bucle sin cortes
+      const pistaCinta = $('.cinta__pista');
+      if (pistaCinta && pistaCinta.firstElementChild) {
+        const grupoOriginal = pistaCinta.firstElementChild;
+        for (let copia = 0; copia < 3; copia += 1) {
+          pistaCinta.appendChild(grupoOriginal.cloneNode(true));
+        }
+      }
+
+
+      /* ------------------------------------------------------------------------
+         6. FORMULARIO: VALIDACIÓN, RESUMEN DEL PEDIDO Y CONFIRMACIÓN
+         ------------------------------------------------------------------------ */
+      const formulario = $('#formulario-pedido');
+      const avisoFormulario = $('#aviso-formulario');
+      const confirmacion = $('#confirmacion');
+      const contadorComentarios = $('#contador-comentarios');
+
+      const campos = {
+        nombre: $('#nombre'),
+        telefono: $('#telefono'),
+        correo: $('#correo'),
+        producto: $('#producto'),
+        fecha: $('#fecha'),
+        comentarios: $('#comentarios')
+      };
+
+      // Todos los campos son obligatorios excepto los comentarios
+      const camposObligatorios = ['nombre', 'telefono', 'correo', 'producto', 'fecha'];
+
+      const recibo = {
+        caja: $('#recibo'),
+        emoji: $('#recibo-emoji'),
+        producto: $('#recibo-producto'),
+        precio: $('#recibo-precio'),
+        fecha: $('#recibo-fecha')
+      };
+
+      /* --- Fechas --- */
+
+      // Fecha de hoy en formato AAAA-MM-DD según la hora local del visitante
+      function hoyISO() {
+        const hoy = new Date();
+        return `${hoy.getFullYear()}-${dosDigitos(hoy.getMonth() + 1)}-${dosDigitos(hoy.getDate())}`;
+      }
+
+      // Convierte "AAAA-MM-DD" en un objeto Date local (o null si la fecha no existe)
+      function fechaDesdeISO(textoISO) {
+        const [anio, mes, dia] = textoISO.split('-').map(Number);
+        const fecha = new Date(anio, mes - 1, dia);
+        const existe = fecha.getFullYear() === anio && fecha.getMonth() === mes - 1 && fecha.getDate() === dia;
+        return existe ? fecha : null;
+      }
+
+      function formatearFecha(textoISO, opciones) {
+        const fecha = fechaDesdeISO(textoISO);
+        if (!fecha) return '';
+        try {
+          return new Intl.DateTimeFormat('es-DO', opciones).format(fecha);
+        } catch (error) {
+          return textoISO.split('-').reverse().join('/');
+        }
+      }
+
+      // El calendario no permite elegir días anteriores a hoy
+      campos.fecha.min = hoyISO();
+
+      /* --- Reglas de validación --- */
+      const PATRON_NOMBRE = /^[\p{L}\p{M}'’.\- ]+$/u;
+      const PATRON_TELEFONO = /^(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/;
+      const PATRON_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const PATRON_FECHA = /^\d{4}-\d{2}-\d{2}$/;
+
+      // Cada función devuelve el mensaje de error, o '' si el dato es correcto
+      const validadores = {
+        nombre(valor) {
+          const texto = valor.trim();
+          if (!texto) return 'Escribe tu nombre completo.';
+          if (texto.length < 3) return 'El nombre debe tener al menos 3 letras.';
+          if (!PATRON_NOMBRE.test(texto)) return 'Usa solo letras y espacios en el nombre.';
+          return '';
+        },
+
+        telefono(valor) {
+          const texto = valor.trim();
+          if (!texto) return 'Escribe tu número de teléfono.';
+          if (!PATRON_TELEFONO.test(texto)) return 'Escribe un teléfono válido de 10 dígitos. Ejemplo: 809-000-0000.';
+          return '';
+        },
+
+        correo(valor) {
+          const texto = valor.trim();
+          if (!texto) return 'Escribe tu correo electrónico.';
+          if (!PATRON_CORREO.test(texto)) return 'Escribe un correo válido. Ejemplo: nombre@correo.com.';
+          return '';
+        },
+
+        producto(valor) {
+          return valor ? '' : 'Selecciona un producto de la lista.';
+        },
+
+        fecha(valor, campo) {
+          if (!valor) {
+            const incompleta = campo.validity && campo.validity.badInput;
+            return incompleta ? 'La fecha está incompleta. Indica día, mes y año.' : 'Elige la fecha de entrega.';
+          }
+          if (!PATRON_FECHA.test(valor) || !fechaDesdeISO(valor)) return 'Escribe una fecha válida.';
+          if (valor < hoyISO()) return 'La fecha de entrega no puede ser anterior a hoy.';
+          return '';
+        }
+      };
+
+      const obtenerError = (nombre) => validadores[nombre](campos[nombre].value, campos[nombre]);
+      const contenedorDe = (nombre) => campos[nombre].closest('.campo');
+      const tieneError = (nombre) => contenedorDe(nombre).classList.contains('campo--error');
+
+      // Muestra u oculta el mensaje de error debajo del campo
+      function pintarEstado(nombre, mensaje, marcarValido = true) {
+        const campo = campos[nombre];
+        const hayError = Boolean(mensaje);
+
+        contenedorDe(nombre).classList.toggle('campo--error', hayError);
+        contenedorDe(nombre).classList.toggle('campo--valido', !hayError && marcarValido && campo.value.trim() !== '');
+        $(`#error-${nombre}`).textContent = mensaje;
+
+        if (hayError) {
+          campo.setAttribute('aria-invalid', 'true');
+        } else {
+          campo.removeAttribute('aria-invalid');
+        }
+      }
+
+      const textoAviso = (cantidad) => (cantidad === 1
+        ? 'Revisa el campo marcado antes de registrar el pedido.'
+        : `Revisa los ${cantidad} campos marcados antes de registrar el pedido.`);
+
+      // Mantiene al día el aviso general mientras se corrigen los campos
+      function actualizarAvisoGeneral() {
+        if (avisoFormulario.hidden) return;
+        const pendientes = camposObligatorios.filter(tieneError).length;
+        if (pendientes === 0) {
+          avisoFormulario.hidden = true;
+          avisoFormulario.textContent = '';
+        } else if (avisoFormulario.textContent !== textoAviso(pendientes)) {
+          avisoFormulario.textContent = textoAviso(pendientes);
+        }
+      }
+
+      // Da formato al teléfono: 8090000000 → 809-000-0000
+      function formatearTelefono(valor) {
+        const digitos = valor.replace(/\D/g, '');
+        if (digitos.length === 10) {
+          return `${digitos.slice(0, 3)}-${digitos.slice(3, 6)}-${digitos.slice(6)}`;
+        }
+        if (digitos.length === 11 && digitos.charAt(0) === '1') {
+          return `+1 ${digitos.slice(1, 4)}-${digitos.slice(4, 7)}-${digitos.slice(7)}`;
+        }
+        return valor.trim();
+      }
+
+      /* --- Resumen del pedido (recibo) --- */
+      function actualizarRecibo() {
+        const opcion = campos.producto.selectedOptions[0];
+        const hayProducto = Boolean(campos.producto.value) && Boolean(opcion);
+
+        recibo.emoji.textContent = hayProducto ? opcion.dataset.emoji : '🧁';
+        recibo.producto.textContent = hayProducto ? campos.producto.value : 'Elige un producto';
+        recibo.precio.textContent = hayProducto ? opcion.dataset.precio : 'El precio aparecerá aquí';
+        recibo.caja.classList.toggle('recibo--con-producto', hayProducto);
+
+        const fechaCorrecta = campos.fecha.value && !obtenerError('fecha');
+        recibo.fecha.textContent = fechaCorrecta
+          ? formatearFecha(campos.fecha.value, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+          : 'Por definir';
+      }
+
+      function actualizarContador() {
+        contadorComentarios.textContent = `${campos.comentarios.value.length}/300`;
+      }
+
+      /* --- Validación mientras se llena el formulario --- */
+      camposObligatorios.forEach((nombre) => {
+        const campo = campos[nombre];
+
+        // Al salir del campo: se valida si la persona escribió algo
+        campo.addEventListener('blur', () => {
+          if (nombre === 'telefono' && !obtenerError('telefono')) {
+            campo.value = formatearTelefono(campo.value);
+          }
+          const incompleto = campo.validity && campo.validity.badInput;
+          if (campo.value.trim() !== '' || incompleto || tieneError(nombre)) {
+            pintarEstado(nombre, obtenerError(nombre));
+            actualizarAvisoGeneral();
+          }
+        });
+
+        // Mientras escribe: el error desaparece en cuanto el dato es correcto
+        const revisarEnVivo = () => {
+          const mensaje = obtenerError(nombre);
+          if (!mensaje) {
+            pintarEstado(nombre, '');
+          } else if (tieneError(nombre)) {
+            pintarEstado(nombre, mensaje);
+          } else {
+            contenedorDe(nombre).classList.remove('campo--valido');
+          }
+          actualizarAvisoGeneral();
+        };
+
+        campo.addEventListener('input', revisarEnVivo);
+        campo.addEventListener('change', revisarEnVivo);
+      });
+
+      campos.producto.addEventListener('change', actualizarRecibo);
+      campos.fecha.addEventListener('change', actualizarRecibo);
+      campos.fecha.addEventListener('input', actualizarRecibo);
+      campos.comentarios.addEventListener('input', actualizarContador);
+
+      /* --- Botones "Pedir" de las tarjetas: eligen el producto en el formulario --- */
+      $$('[data-pedir]').forEach((enlace) => {
+        enlace.addEventListener('click', () => {
+          campos.producto.value = enlace.dataset.pedir;
+          campos.producto.dispatchEvent(new Event('change', { bubbles: true }));
+
+          // Pequeño gesto visual en el recibo para confirmar la elección
+          recibo.caja.classList.remove('recibo--destacado');
+          void recibo.caja.offsetWidth; // reinicia la animación
+          recibo.caja.classList.add('recibo--destacado');
+        });
+      });
+
+      /* --- Confirmación --- */
+      function mostrarConfirmacion(datos) {
+        $('#confirmacion-saludo').textContent = `Gracias, ${datos.primerNombre}. Tu pedido quedó registrado como demostración.`;
+        $('#confirmacion-producto').textContent = `${datos.producto} · ${datos.precio}`;
+        $('#confirmacion-fecha').textContent = datos.fecha;
+        $('#confirmacion-contacto').textContent = `${datos.telefono} · ${datos.correo}`;
+        $('#confirmacion-comentarios').textContent = datos.comentarios;
+        $('#confirmacion-fila-comentarios').hidden = datos.comentarios === '';
+
+        // Se oculta y se vuelve a mostrar para repetir la animación en cada envío
+        confirmacion.hidden = true;
+        void confirmacion.offsetWidth;
+        confirmacion.hidden = false;
+
+        confirmacion.focus({ preventScroll: true });
+        confirmacion.scrollIntoView({ behavior: prefiereMenosMovimiento ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      // Limpia los campos y los estados visuales del formulario
+      function reiniciarFormulario() {
+        formulario.reset();
+        camposObligatorios.forEach((nombre) => pintarEstado(nombre, '', false));
+        avisoFormulario.hidden = true;
+        avisoFormulario.textContent = '';
+        campos.fecha.min = hoyISO();
+        actualizarContador();
+        actualizarRecibo();
+      }
+
+      /* --- Envío del formulario --- */
+      formulario.addEventListener('submit', (evento) => {
+        evento.preventDefault(); // no hay servidor: todo ocurre en el navegador
+
+        // 1) Validar todos los campos obligatorios y mostrar sus errores
+        const camposConError = camposObligatorios.filter((nombre) => {
+          const mensaje = obtenerError(nombre);
+          pintarEstado(nombre, mensaje);
+          return Boolean(mensaje);
+        });
+
+        // 2) Si hay errores: avisar y llevar el cursor al primer campo incorrecto
+        if (camposConError.length > 0) {
+          avisoFormulario.hidden = false;
+          avisoFormulario.textContent = textoAviso(camposConError.length);
+          campos[camposConError[0]].focus();
+          return;
+        }
+
+        // 3) Si todo es correcto: reunir los datos para la confirmación
+        const opcion = campos.producto.selectedOptions[0];
+        const nombreCompleto = campos.nombre.value.trim().replace(/\s+/g, ' ');
+        const datos = {
+          primerNombre: capitalizar(nombreCompleto.split(' ')[0]),
+          telefono: formatearTelefono(campos.telefono.value),
+          correo: campos.correo.value.trim(),
+          producto: campos.producto.value,
+          precio: opcion.dataset.precio,
+          fecha: capitalizar(formatearFecha(campos.fecha.value, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })),
+          comentarios: campos.comentarios.value.trim()
+        };
+
+        // 4) Limpiar el formulario y mostrar la confirmación (solo demostración)
+        reiniciarFormulario();
+        mostrarConfirmacion(datos);
+      });
+
+      // Botón "Entendido": cierra la confirmación y vuelve al formulario
+      $('#cerrar-confirmacion').addEventListener('click', () => {
+        confirmacion.hidden = true;
+        campos.nombre.focus();
+      });
+
+      // Estado inicial del resumen y del contador
+      actualizarRecibo();
+      actualizarContador();
+
+
+      /* ------------------------------------------------------------------------
+         7. HORARIO: DÍA ACTUAL Y ESTADO ABIERTO / CERRADO
+         Horario oficial: lunes a sábado, de 8:00 a. m. a 6:00 p. m.
+         ------------------------------------------------------------------------ */
+      const insigniaEstado = $('#estado-horario');
+      const diasSemana = $$('.semana__dia');
+
+      // Devuelve el día (0 = lunes … 6 = domingo) y los minutos transcurridos
+      // del día según la hora de República Dominicana.
+      function leerHoraDominicana() {
+        try {
+          const partes = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Santo_Domingo',
+            weekday: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+            hourCycle: 'h23'
+          }).formatToParts(new Date());
+
+          const valor = (tipo) => partes.find((parte) => parte.type === tipo).value;
+          const dia = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(valor('weekday'));
+          const minutos = (parseInt(valor('hour'), 10) % 24) * 60 + parseInt(valor('minute'), 10);
+
+          return dia < 0 || Number.isNaN(minutos) ? null : { dia, minutos };
+        } catch (error) {
+          return null; // si el navegador no lo permite, simplemente no se muestra
+        }
+      }
+
+      function actualizarHorario() {
+        const ahora = leerHoraDominicana();
+        if (!ahora) return;
+
+        const abierto = ahora.dia <= 5 && ahora.minutos >= 8 * 60 && ahora.minutos < 18 * 60;
+
+        diasSemana.forEach((elemento, indice) => {
+          elemento.classList.toggle('semana__dia--hoy', indice === ahora.dia);
+        });
+
+        insigniaEstado.textContent = abierto ? 'Abierto ahora' : 'Cerrado ahora';
+        insigniaEstado.classList.toggle('estado--abierto', abierto);
+        insigniaEstado.classList.toggle('estado--cerrado', !abierto);
+        insigniaEstado.hidden = false;
+      }
+
+      actualizarHorario();
+      setInterval(actualizarHorario, 60000); // se revisa cada minuto
+
+
+      /* ------------------------------------------------------------------------
+         8. AÑO DEL COPYRIGHT
+         ------------------------------------------------------------------------ */
+      $('#anio').textContent = String(new Date().getFullYear());
+    })();
+  </script>
+
+</body>
+</html>
